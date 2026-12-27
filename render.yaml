@@ -1,0 +1,38 @@
+services:
+  - type: web
+    name: pc-laptop-store
+    runtime: node
+    plan: free
+    region: frankfurt
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /api/health
+    autoDeploy: true
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: JWT_SECRET
+        generateValue: true
+      - key: DATABASE_URL
+        fromDatabase:
+          name: pc-laptop-db
+          property: connectionString
+      - key: ADMIN_NAME
+        value: Amirjan
+      - key: ADMIN_PHONE
+        sync: false
+      - key: ADMIN_PASSWORD
+        sync: false
+      - key: ADMIN_2_NAME
+        value: Khurshed
+      - key: ADMIN_2_PHONE
+        sync: false
+      - key: ADMIN_2_PASSWORD
+        sync: false
+
+databases:
+  - name: pc-laptop-db
+    databaseName: pc_laptop
+    user: pc_laptop
+    plan: 0.1c-256mb
+    region: frankfurt

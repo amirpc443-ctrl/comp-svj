@@ -1,0 +1,21 @@
+services:
+  db:
+    image: postgres:16-alpine
+    container_name: pclaptop-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: pclaptop
+      POSTGRES_USER: pclaptop
+      POSTGRES_PASSWORD: pclaptop
+    ports:
+      - "5432:5432"
+    volumes:
+      - pclaptop_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U pclaptop -d pclaptop"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  pclaptop_pgdata:
